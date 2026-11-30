@@ -235,6 +235,20 @@ def history_context(connection):
     return result
 
 
+
+def three_candle_projection():
+    path = ROOT / "data" / "projecao_3_velas_m5.json"
+    if not path.is_file():
+        return {"status": "INDISPONIVEL", "nota": "Projecao condicional ainda nao foi calculada."}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        return {"status": "ERRO_LEITURA", "nota": str(error)}
+    if data.get("tipo") != "PROJECAO_CONDICIONAL_3_VELAS_M5":
+        return {"status": "FORMATO_INVALIDO"}
+    return data
+
+
 def main():
     connection = open_db()
     try:
@@ -249,6 +263,7 @@ def main():
             "trajetoria_dos_precos": candles,
             "medias_rsi_macd_atr": indicator_context(connection),
             "projecoes_tabuleiro": board_context(connection),
+            "projecao_condicional_3_velas_m5": three_candle_projection(),
             "suportes_resistencias_e_transicoes_m5": border_context(connection, price),
             "historico_operacional_resumido": history_context(connection),
             "limites_da_leitura": [
