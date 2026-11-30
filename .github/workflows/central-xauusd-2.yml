@@ -105,6 +105,13 @@ jobs:
           print("Modelos aprovados nesta execucao:", ", ".join(aprovados))
           PY
 
+      - name: "03 - Projetar tres velas M5 por similaridade historica"
+        run: |
+          set -euo pipefail
+          test -s data/projecao_3_velas_m5_historico.json
+          python projecao_3_velas_m5.py
+          test -s data/projecao_3_velas_m5.json
+
       - name: "04 - Gerar conclusao matematica compacta"
         run: |
           set -euo pipefail
@@ -267,6 +274,14 @@ jobs:
           set -euo pipefail
           test -s data/xauusd.db
           python gestor/controle_conducao.py preparar
+
+      - name: Projetar tres velas M5 por similaridade historica
+        if: steps.contexto.outputs.ativa == 'true'
+        run: |
+          set -euo pipefail
+          test -s data/projecao_3_velas_m5_historico.json
+          python projecao_3_velas_m5.py
+          test -s data/projecao_3_velas_m5.json
 
       - name: Gerar conclusão matemática compacta
         if: steps.contexto.outputs.ativa == 'true'
