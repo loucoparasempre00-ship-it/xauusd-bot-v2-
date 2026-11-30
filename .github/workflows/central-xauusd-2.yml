@@ -61,6 +61,13 @@ jobs:
           set -euo pipefail
           python processador_estatistico_m5.py
 
+      - name: "03 - Projetar tres velas M5 por similaridade historica"
+        run: |
+          set -euo pipefail
+          test -s data/projecao_3_velas_m5_historico.json
+          python projecao_3_velas_m5.py
+          test -s data/projecao_3_velas_m5.json
+
       - name: "04 - Recuperar modelo selecionado pelo Testador"
         env:
           GH_TOKEN: ${{ github.token }}
@@ -104,13 +111,6 @@ jobs:
               raise SystemExit("Modelo escolhido nao pertence aos aprovados atuais.")
           print("Modelos aprovados nesta execucao:", ", ".join(aprovados))
           PY
-
-      - name: "03 - Projetar tres velas M5 por similaridade historica"
-        run: |
-          set -euo pipefail
-          test -s data/projecao_3_velas_m5_historico.json
-          python projecao_3_velas_m5.py
-          test -s data/projecao_3_velas_m5.json
 
       - name: "04 - Gerar conclusao matematica compacta"
         run: |
