@@ -38,6 +38,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 <article class="card"><div class="label">Última consulta desta tela</div><div id="checked" class="metric" style="font-size:18px">—</div><div class="small">Atualização automática a cada 60 segundos</div></article>
 </section>
 <section class="section"><div class="tf-title"><h2>Gráfico M5 · últimos candles</h2><span id="chart-count" class="pill">Aguardando dados</span></div><article class="card chart-card"><div class="chart-toolbar"><button type="button" id="chart-zoom-out" aria-label="Diminuir zoom">−</button><button type="button" id="chart-zoom-in" aria-label="Aumentar zoom">+</button><button type="button" id="chart-reset">Ver tudo</button><button type="button" id="chart-measure">Medir distância</button><span id="chart-measure-result" class="small">Arraste para navegar · Use +/− para zoom</span><span class="chart-help">No celular: arraste para navegar; use os botões para aproximar. Ative “Medir distância” e toque em dois pontos do gráfico.</span></div><div class="chart-wrap"><canvas id="m5-chart" aria-label="Gráfico interativo de candles M5 com cursor, zoom, navegação e medição"></canvas></div><div class="chart-legend"><span class="legend-item"><i class="legend-line"></i> EMA 9</span><span class="legend-item"><i class="legend-line ema21"></i> EMA 21</span><span class="legend-item"><i class="legend-box"></i> Suporte</span><span class="legend-item"><i class="legend-box resistance"></i> Resistência</span><span class="legend-item">Verde: alta · Vermelho: baixa</span></div><p class="small" style="margin:8px 2px 2px">Candles fechados. As faixas mostram regiões históricas próximas ao preço; não representam garantia de reação.</p></article></section>
+<section class="section"><h2>Projeção estatística · próximas 3 velas M5</h2><div id="three-projections" class="board-grid"><article class="card empty">Aguardando comparação histórica…</article></div><p class="small">Cada horizonte é calculado separadamente com os padrões históricos mais semelhantes. As velas são esquemáticas: a altura não representa previsão de preço.</p></section>
 <section class="section"><h2>Tabuleiro probabilístico</h2><div id="boards" class="board-grid"><article class="card empty">Carregando M5, M15 e H1…</article></div></section>
 <section class="section"><h2>Indicadores técnicos</h2><div id="indicators" class="board-grid"></div></section>
 <section class="section"><h2>Suportes e resistências M5</h2><div class="card table-wrap" id="regions"><div class="empty">Aguardando dados…</div></div></section>
@@ -101,6 +102,27 @@ canvas.addEventListener("pointerup",e=>{const d=chartState.drag,p=chartPoint(e);
 canvas.addEventListener("pointercancel",()=>{chartState.drag=null;});canvas.addEventListener("pointerleave",()=>{if(!chartState.drag){chartState.pointer=null;drawM5Chart(window.__lastM5Data);}});
 }
 
+
+function renderThreeProjections(data){
+const root=$("three-projections");
+const projection=data?.projecao_condicional_3_velas_m5;
+if(!root)return;
+if(!projection||!projection.projecoes){
+root.innerHTML='<article class="card empty">Projeção ainda indisponível neste pacote.</article>';return;
+}
+const schematic=Array.isArray(projection.velas_esquematicas)?projection.velas_esquematicas:[];
+const cards=["+1","+2","+3"].map(h=>{
+const p=projection.projecoes[h]||{},c=schematic.find(x=>x.horizonte===h)||{};
+const direction=p.direcao_mais_frequente||"INDEFINIDA";
+const color=direction==="ALTA"?"#43c58a":direction==="BAIXA"?"#ef7777":"#9aabba";
+const candle='<svg viewBox="0 0 60 100" width="60" height="100" role="img" aria-label="Vela esquemática '+h+' '+esc(direction)+'"><line x1="30" y1="10" x2="30" y2="90" stroke="'+color+'" stroke-width="2"/><rect x="18" y="34" width="24" height="32" rx="2" fill="'+color+'"/></svg>';
+return '<article class="card"><div class="tf-title"><h3>Vela '+h+'</h3><span class="pill">'+esc(direction)+'</span></div><div style="display:flex;align-items:center;gap:12px">'+candle+'<div class="stats" style="flex:1;margin:0"><div class="stat"><div class="label">Fechou em alta</div><strong>'+num(p.alta_pct,1)+'%</strong></div><div class="stat"><div class="label">Fechou em baixa</div><strong>'+num(p.baixa_pct,1)+'%</strong></div><div class="stat"><div class="label">Neutro</div><strong>'+num(p.neutro_pct,1)+'%</strong></div><div class="stat"><div class="label">Amostras</div><strong>'+esc(p.amostras??0)+'</strong></div></div></div></article>';
+}).join("");
+root.innerHTML=cards;
+const note=projection.status==="pronto"?"Padrões comparáveis: "+esc(projection.vizinhos_utilizados)+" de "+esc(projection.historico_total)+" históricos.":"Amostra de vizinhos insuficiente para uma leitura confiável.";
+root.insertAdjacentHTML("beforeend",'<div class="small" style="grid-column:1/-1">'+note+' Distância média: '+num(projection.distancia_media_vizinhos,4)+'.</div>');
+}
+
 function boardCard(tf,data){
 const seq=Array.isArray(data.estado_sequencia)?data.estado_sequencia:[];
 const probs=Array.isArray(data.probabilidades_horizontes_1_2_3)?data.probabilidades_horizontes_1_2_3:[];
@@ -132,6 +154,7 @@ $("price").textContent=num(data.preco_referencia,2);$("reference").textContent="
 $("generated").textContent=fmtDate(data.gerado_em_utc);$("checked").textContent=new Date().toLocaleTimeString("pt-BR");
 $("updated").textContent="Pacote: "+fmtDate(data.gerado_em_utc);
 window.__lastM5Data=data;initChartControls();drawM5Chart(data);
+renderThreeProjections(data);
 const boards=data.projecoes_tabuleiro||{};
 $("boards").innerHTML=["M5","M15","H1"].map(tf=>boardCard(tf,boards[tf]||{})).join("");
 const indicators=data.medias_rsi_macd_atr||{};
