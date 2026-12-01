@@ -68,6 +68,12 @@ jobs:
           python projecao_3_velas_m5.py
           test -s data/projecao_3_velas_m5.json
 
+      - name: "03 - Auditar acerto real das tres projecoes M5"
+        run: |
+          set -euo pipefail
+          python auditar_projecoes_3_velas_m5.py
+          test -s data/auditoria_projecoes_3_velas_m5.json
+
       - name: "04 - Recuperar modelo selecionado pelo Testador"
         env:
           GH_TOKEN: ${{ github.token }}
@@ -174,6 +180,8 @@ jobs:
           git add data/xauusd.db
           test -s data/conclusao_matematica.json
           git add data/conclusao_matematica.json
+          test -s data/auditoria_projecoes_3_velas_m5.json
+          git add data/auditoria_projecoes_3_velas_m5.json
           if [ -f data/gestor_conducao_estado.json ]; then
             git add data/gestor_conducao_estado.json
           fi
@@ -283,6 +291,13 @@ jobs:
           python projecao_3_velas_m5.py
           test -s data/projecao_3_velas_m5.json
 
+      - name: Auditar acerto real das tres projecoes M5
+        if: steps.contexto.outputs.ativa == 'true'
+        run: |
+          set -euo pipefail
+          python auditar_projecoes_3_velas_m5.py
+          test -s data/auditoria_projecoes_3_velas_m5.json
+
       - name: Gerar conclusão matemática compacta
         if: steps.contexto.outputs.ativa == 'true'
         run: |
@@ -331,6 +346,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/gestor_conducao_estado.json
+          if [ -f data/auditoria_projecoes_3_velas_m5.json ]; then
+            git add data/auditoria_projecoes_3_velas_m5.json
+          fi
           if git diff --cached --quiet; then
             echo "Estado sem alterações."
             exit 0
