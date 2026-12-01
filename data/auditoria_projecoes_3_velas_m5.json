@@ -40,6 +40,13 @@
           "direcao_prevista": "NEUTRO",
           "status": "AVALIADA",
           "acerto": false
+        },
+        "+2": {
+          "data_hora_real": "2026-12-01 20:15:00",
+          "direcao_real": "BAIXA",
+          "direcao_prevista": "ALTA",
+          "status": "AVALIADA",
+          "acerto": false
         }
       }
     },
@@ -73,39 +80,79 @@
         "+2": "KNN_50_VIZINHOS",
         "+3": "KNN_50_REGRESSAO_LOGISTICA_L2_50"
       },
+      "resultados_reais": {
+        "+1": {
+          "data_hora_real": "2026-12-01 20:15:00",
+          "direcao_real": "BAIXA",
+          "direcao_prevista": "NEUTRO",
+          "status": "AVALIADA",
+          "acerto": false
+        }
+      }
+    },
+    {
+      "referencia_m5": "2026-12-01 20:15:00",
+      "registrada_em_utc": "2026-12-01T20:20:18+00:00",
+      "direcoes_previstas": {
+        "+1": "NEUTRO",
+        "+2": "BAIXA",
+        "+3": "ALTA"
+      },
+      "probabilidades": {
+        "+1": {
+          "alta_pct": 50.0,
+          "baixa_pct": 50.0,
+          "neutro_pct": 0.0
+        },
+        "+2": {
+          "alta_pct": 26.0,
+          "baixa_pct": 74.0,
+          "neutro_pct": 0.0
+        },
+        "+3": {
+          "alta_pct": 61.38,
+          "baixa_pct": 38.62,
+          "neutro_pct": 0.0
+        }
+      },
+      "metodos": {
+        "+1": "INDICADORES_EMA_RSI_MACD",
+        "+2": "KNN_50_VIZINHOS",
+        "+3": "KNN_50_REGRESSAO_LOGISTICA_L2_50"
+      },
       "resultados_reais": {}
     }
   ],
-  "atualizado_em_utc": "2026-12-01T20:15:15+00:00",
-  "total_previsoes_registradas": 2,
+  "atualizado_em_utc": "2026-12-01T20:20:18+00:00",
+  "total_previsoes_registradas": 3,
   "desempenho": {
     "+1": {
       "acertos": 0,
-      "erros": 1,
-      "avaliadas": 1,
+      "erros": 2,
+      "avaliadas": 2,
       "pendentes": 1,
       "sem_direcao_prevista": 0,
       "percentual_acerto": 0.0
     },
     "+2": {
       "acertos": 0,
-      "erros": 0,
-      "avaliadas": 0,
+      "erros": 1,
+      "avaliadas": 1,
       "pendentes": 2,
       "sem_direcao_prevista": 0,
-      "percentual_acerto": null
+      "percentual_acerto": 0.0
     },
     "+3": {
       "acertos": 0,
       "erros": 0,
       "avaliadas": 0,
-      "pendentes": 2,
+      "pendentes": 3,
       "sem_direcao_prevista": 0,
       "percentual_acerto": null
     },
     "geral": {
       "acertos": 0,
-      "avaliadas": 1,
+      "avaliadas": 3,
       "percentual_acerto": 0.0
     }
   }
