@@ -3611,6 +3611,13 @@
           "direcao_prevista": "BAIXA",
           "status": "AVALIADA",
           "acerto": false
+        },
+        "+3": {
+          "data_hora_real": "2026-12-02 04:30:00",
+          "direcao_real": "ALTA",
+          "direcao_prevista": "ALTA",
+          "status": "AVALIADA",
+          "acerto": true
         }
       }
     },
@@ -3651,6 +3658,20 @@
           "direcao_prevista": "BAIXA",
           "status": "AVALIADA",
           "acerto": false
+        },
+        "+2": {
+          "data_hora_real": "2026-12-02 04:30:00",
+          "direcao_real": "ALTA",
+          "direcao_prevista": "ALTA",
+          "status": "AVALIADA",
+          "acerto": true
+        },
+        "+3": {
+          "data_hora_real": "2026-12-02 04:35:00",
+          "direcao_real": "BAIXA",
+          "direcao_prevista": "ALTA",
+          "status": "AVALIADA",
+          "acerto": false
         }
       }
     },
@@ -3684,40 +3705,94 @@
         "+2": "KNN_50_VIZINHOS",
         "+3": "KNN_50_REGRESSAO_LOGISTICA_L2_50"
       },
+      "resultados_reais": {
+        "+1": {
+          "data_hora_real": "2026-12-02 04:30:00",
+          "direcao_real": "ALTA",
+          "direcao_prevista": "BAIXA",
+          "status": "AVALIADA",
+          "acerto": false
+        },
+        "+2": {
+          "data_hora_real": "2026-12-02 04:35:00",
+          "direcao_real": "BAIXA",
+          "direcao_prevista": "ALTA",
+          "status": "AVALIADA",
+          "acerto": false
+        },
+        "+3": {
+          "data_hora_real": "2026-12-02 04:40:00",
+          "direcao_real": "ALTA",
+          "direcao_prevista": "ALTA",
+          "status": "AVALIADA",
+          "acerto": true
+        }
+      }
+    },
+    {
+      "referencia_m5": "2026-12-02 17:20:00",
+      "registrada_em_utc": "2026-12-02T17:25:13+00:00",
+      "direcoes_previstas": {
+        "+1": "BAIXA",
+        "+2": "ALTA",
+        "+3": "ALTA"
+      },
+      "probabilidades": {
+        "+1": {
+          "alta_pct": 26.0,
+          "baixa_pct": 74.0,
+          "neutro_pct": 0.0
+        },
+        "+2": {
+          "alta_pct": 60.0,
+          "baixa_pct": 40.0,
+          "neutro_pct": 0.0
+        },
+        "+3": {
+          "alta_pct": 77.53,
+          "baixa_pct": 22.47,
+          "neutro_pct": 0.0
+        }
+      },
+      "metodos": {
+        "+1": "NAO_INFORMADO",
+        "+2": "KNN_50_VIZINHOS",
+        "+3": "KNN_50_REGRESSAO_LOGISTICA_L2_50"
+      },
       "resultados_reais": {}
     }
   ],
-  "atualizado_em_utc": "2026-12-02T04:30:15+00:00",
-  "total_previsoes_registradas": 69,
+  "atualizado_em_utc": "2026-12-02T17:25:13+00:00",
+  "total_previsoes_registradas": 70,
   "desempenho": {
     "+1": {
       "acertos": 31,
-      "erros": 37,
-      "avaliadas": 68,
+      "erros": 38,
+      "avaliadas": 69,
       "pendentes": 1,
       "sem_direcao_prevista": 0,
-      "percentual_acerto": 45.59
+      "percentual_acerto": 44.93
     },
     "+2": {
-      "acertos": 37,
-      "erros": 30,
-      "avaliadas": 67,
-      "pendentes": 2,
+      "acertos": 38,
+      "erros": 31,
+      "avaliadas": 69,
+      "pendentes": 1,
       "sem_direcao_prevista": 0,
-      "percentual_acerto": 55.22
+      "percentual_acerto": 55.07
     },
     "+3": {
-      "acertos": 38,
-      "erros": 28,
-      "avaliadas": 66,
-      "pendentes": 3,
+      "acertos": 40,
+      "erros": 29,
+      "avaliadas": 69,
+      "pendentes": 1,
       "sem_direcao_prevista": 0,
-      "percentual_acerto": 57.58
+      "percentual_acerto": 57.97
     },
     "geral": {
-      "acertos": 106,
-      "avaliadas": 201,
-      "percentual_acerto": 52.74
+      "acertos": 109,
+      "avaliadas": 207,
+      "percentual_acerto": 52.66
     }
   }
 }
