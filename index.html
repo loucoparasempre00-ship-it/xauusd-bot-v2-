@@ -111,6 +111,15 @@ function renderThreeProjections(data){
  root.innerHTML='<article class="card empty">Projeção ainda indisponível neste pacote.</article>';return;
  }
  const schematic=Array.isArray(projection.velas_esquematicas)?projection.velas_esquematicas:[];
+ const farolData=projection.farol||{};
+ const farolLights=["+1","+2","+3"].map(h=>{
+  const item=farolData[h]||{};
+  const color=item.cor==="verde"?"#43c58a":item.cor==="amarelo"?"#e4b95f":"#ef7777";
+  const label=item.cor==="verde"?"VERDE":item.cor==="amarelo"?"AMARELO":"VERMELHO";
+  return '<span style="display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700"><i style="display:inline-block;width:11px;height:11px;border-radius:50%;background:'+color+';box-shadow:0 0 7px '+color+'"></i>Vela '+h+' · '+label+'</span>';
+ }).join("");
+ const allowed=projection.operacao_permitida===true;
+ const farolPanel='<div class="card" style="grid-column:1/-1;padding:10px 12px"><div style="font-weight:800;font-size:13px;margin-bottom:7px">FAROL · PREVISIBILIDADE DO MERCADO</div><div style="display:flex;flex-wrap:wrap;gap:12px">'+farolLights+'</div><div style="font-size:12px;font-weight:800;margin-top:8px;color:'+(allowed?'#43c58a':'#ef7777')+'">'+(allowed?'CONDIÇÃO VERDE · OPERAÇÃO PERMITIDA':'AGUARDAR · NÃO OPERAR')+'</div><div class="small" style="margin-top:4px">Filtro baseado na distância média dos padrões históricos semelhantes. A mesma leitura de mercado é compartilhada pelas três velas. Regra: operar somente no verde.</div></div>';
  root.style.display="grid";
  root.style.gridTemplateColumns="repeat(3,minmax(0,1fr))";
  root.style.gap="8px";
@@ -129,7 +138,7 @@ function renderThreeProjections(data){
  const priceRows=valid?'<div class="small" style="display:grid;gap:4px;text-align:left;width:100%;margin-top:5px"><div><span style="opacity:.7">Abertura</span><strong style="float:right">'+num(open,2)+'</strong></div><div><span style="opacity:.7">Fechamento</span><strong style="float:right">'+num(close,2)+'</strong></div></div>':'<div class="small">Preços indisponíveis</div>';
  return '<article class="card" style="padding:9px 6px;min-width:0;text-align:center"><div style="font-weight:700">Vela '+h+'</div><div style="font-size:12px;font-weight:700;color:'+color+';margin:5px 0">'+esc(direction)+'</div>'+candle+priceRows+'<div class="small" style="font-size:10px;line-height:1.45;margin-top:8px">Alta '+num(p.alta_pct,1)+'%<br>Baixa '+num(p.baixa_pct,1)+'%<br>Neutro '+num(p.neutro_pct,1)+'%</div><div class="small" style="margin-top:5px">'+esc(p.amostras??0)+' amostras</div></article>';
  }).join("");
- root.innerHTML=cards;
+ root.innerHTML=farolPanel+cards;
  const note=projection.status==="pronto"?"Padrões comparáveis: "+esc(projection.vizinhos_utilizados)+" de "+esc(projection.historico_total)+" históricos.":"Amostra de vizinhos insuficiente para uma leitura confiável.";
  root.insertAdjacentHTML("beforeend",'<div class="small" style="grid-column:1/-1">'+note+' Distância média: '+num(projection.distancia_media_vizinhos,4)+'. A abertura de cada vela seguinte corresponde ao fechamento estimado da anterior. Preços esquemáticos, não garantias.</div>');
 }
