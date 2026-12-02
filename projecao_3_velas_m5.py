@@ -178,7 +178,6 @@ def main():
             SELECT data_hora, abertura, maxima, minima, fechamento
             FROM m5 ORDER BY data_hora DESC LIMIT 30
         """)]
-        indicator_result = indicator_projection(conn)
     finally:
         conn.close()
     now = datetime.now(timezone.utc)
@@ -233,7 +232,6 @@ def main():
                            "contagem": {"alta": 0, "baixa": 0, "neutro": 0},
                            "amostras": 0, "direcao_mais_frequente": "INDEFINIDA"} for h in HORIZONS}
 
-    projections["+1"] = indicator_result
 
     projections["+2"]["metodo"] = "KNN_50_VIZINHOS"
     projections["+2"]["peso_knn"] = 1.0
@@ -265,6 +263,27 @@ def main():
     knn["regressao_logistica_baixa_pct"] = round((1.0 - logistic_up) * 100, 2)
     knn["amostras_treinamento_logistica"] = logistic_samples
 
+    mean_distance = statistics.mean(x[0] for x in selected) if selected else None
+    if status != "pronto" or mean_distance is None:
+        farol_color = "vermelho"
+        farol_label = "SEM CONFIANCA"
+    elif mean_distance <= 0.387639:
+        farol_color = "verde"
+        farol_label = "PADRAO COM ALTA SIMILARIDADE"
+    elif mean_distance <= 0.459472:
+        farol_color = "amarelo"
+        farol_label = "SIMILARIDADE INTERMEDIARIA"
+    else:
+        farol_color = "vermelho"
+        farol_label = "BAIXA SIMILARIDADE"
+    farol = {
+        h: {"cor": farol_color, "rotulo": farol_label,
+            "distancia_media": round(mean_distance, 6) if mean_distance is not None else None,
+            "criterio": "DISTANCIA_MEDIA_DOS_VIZINHOS"}
+        for h in HORIZONS
+    }
+    operacao_permitida = status == "pronto" and farol_color == "verde"
+
     ranges_now = [c["maxima"] - c["minima"] for c in current]
     typical_range = statistics.median(ranges_now)
     last_close = current[-1]["fechamento"]
@@ -289,14 +308,16 @@ def main():
         "historico_total": len(history.get("padroes", [])),
         "padroes_historicos_elegiveis": len(candidates),
         "vizinhos_utilizados": len(selected), "vizinhos_planejados": NEIGHBORS,
-        "distancia_media_vizinhos": round(statistics.mean(x[0] for x in selected), 6) if selected else None,
+        "distancia_media_vizinhos": round(mean_distance, 6) if mean_distance is not None else None,
         "distancia_melhor_vizinho": round(selected[0][0], 6) if selected else None,
         "projecoes": projections, "velas_esquematicas": schematic,
-        "nota": "Metodos por horizonte: +1 usa score indicativo EMA/RSI/MACD em M5/M15/H1; +2 usa KNN; +3 combina KNN e regressao logistica L2 em 50/50. Probabilidades nao sao garantia. Alturas esquematicas sao ilustrativas, nao previsoes de preco.",
+        "farol": farol, "modo_operacional": "SOMENTE_VERDE",
+        "operacao_permitida": operacao_permitida,
+        "nota": "Metodos por horizonte: +1 usa KNN de padroes historicos de seis candles; +2 permanece KNN; +3 permanece KNN e regressao logistica L2 em 50/50. Farol mede similaridade do padrao; operar somente quando verde. Faixas calibradas no backtest historico, sem garantia de resultado futuro. Alturas esquematicas sao ilustrativas, nao previsoes de preco.",
         "criterio_comparacao": "KNN: vetor de 24 caracteristicas e ate 50 vizinhos. Regressao: modelo logistico binario L2 padronizado, treinado apenas em padroes historicos anteriores a referencia atual.",
         "criterio_anti_sobreposicao": "Padroes e resultados historicos que avancem ate o inicio do padrao atual sao excluidos.",
         "configuracao_metodos": {
-            "+1": "EMA9/EMA21, RSI14 e MACD; pesos M5 50%, M15 30%, H1 20%; score indicativo 20%-80%, ainda sem calibracao estatistica.",
+            "+1": "KNN de ate 50 padroes historicos semelhantes, com vetor de 24 caracteristicas de seis candles.",
             "+2": "KNN puro com ate 50 vizinhos.",
             "+3": "Media 50/50 das probabilidades KNN e regressao logistica L2; neutro preservado apenas pela parcela KNN."
         }
