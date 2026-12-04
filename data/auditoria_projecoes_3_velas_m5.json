@@ -4313,6 +4313,13 @@
           "direcao_prevista": "ALTA",
           "status": "AVALIADA",
           "acerto": true
+        },
+        "+3": {
+          "data_hora_real": "2026-12-04 02:25:00",
+          "direcao_real": "BAIXA",
+          "direcao_prevista": "BAIXA",
+          "status": "AVALIADA",
+          "acerto": true
         }
       }
     },
@@ -4353,6 +4360,13 @@
           "direcao_prevista": "ALTA",
           "status": "AVALIADA",
           "acerto": true
+        },
+        "+2": {
+          "data_hora_real": "2026-12-04 02:25:00",
+          "direcao_real": "BAIXA",
+          "direcao_prevista": "ALTA",
+          "status": "AVALIADA",
+          "acerto": false
         }
       }
     },
@@ -4386,40 +4400,80 @@
         "+2": "KNN_50_VIZINHOS",
         "+3": "KNN_50_REGRESSAO_LOGISTICA_L2_50"
       },
+      "resultados_reais": {
+        "+1": {
+          "data_hora_real": "2026-12-04 02:25:00",
+          "direcao_real": "BAIXA",
+          "direcao_prevista": "BAIXA",
+          "status": "AVALIADA",
+          "acerto": true
+        }
+      }
+    },
+    {
+      "referencia_m5": "2026-12-04 02:25:00",
+      "registrada_em_utc": "2026-12-04T02:30:21+00:00",
+      "direcoes_previstas": {
+        "+1": "ALTA",
+        "+2": "BAIXA",
+        "+3": "ALTA"
+      },
+      "probabilidades": {
+        "+1": {
+          "alta_pct": 50.0,
+          "baixa_pct": 50.0,
+          "neutro_pct": 0.0
+        },
+        "+2": {
+          "alta_pct": 40.0,
+          "baixa_pct": 60.0,
+          "neutro_pct": 0.0
+        },
+        "+3": {
+          "alta_pct": 69.61,
+          "baixa_pct": 30.39,
+          "neutro_pct": 0.0
+        }
+      },
+      "metodos": {
+        "+1": "NAO_INFORMADO",
+        "+2": "KNN_50_VIZINHOS",
+        "+3": "KNN_50_REGRESSAO_LOGISTICA_L2_50"
+      },
       "resultados_reais": {}
     }
   ],
-  "atualizado_em_utc": "2026-12-04T02:25:15+00:00",
-  "total_previsoes_registradas": 82,
+  "atualizado_em_utc": "2026-12-04T02:30:21+00:00",
+  "total_previsoes_registradas": 83,
   "desempenho": {
     "+1": {
-      "acertos": 38,
+      "acertos": 39,
       "erros": 43,
-      "avaliadas": 81,
+      "avaliadas": 82,
       "pendentes": 1,
       "sem_direcao_prevista": 0,
-      "percentual_acerto": 46.91
+      "percentual_acerto": 47.56
     },
     "+2": {
       "acertos": 44,
-      "erros": 36,
-      "avaliadas": 80,
+      "erros": 37,
+      "avaliadas": 81,
       "pendentes": 2,
       "sem_direcao_prevista": 0,
-      "percentual_acerto": 55.0
+      "percentual_acerto": 54.32
     },
     "+3": {
-      "acertos": 46,
+      "acertos": 47,
       "erros": 33,
-      "avaliadas": 79,
+      "avaliadas": 80,
       "pendentes": 3,
       "sem_direcao_prevista": 0,
-      "percentual_acerto": 58.23
+      "percentual_acerto": 58.75
     },
     "geral": {
-      "acertos": 128,
-      "avaliadas": 240,
-      "percentual_acerto": 53.33
+      "acertos": 130,
+      "avaliadas": 243,
+      "percentual_acerto": 53.5
     }
   }
 }
