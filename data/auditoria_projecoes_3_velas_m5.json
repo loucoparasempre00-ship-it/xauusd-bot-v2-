@@ -6952,6 +6952,13 @@
           "direcao_prevista": "ALTA",
           "status": "AVALIADA",
           "acerto": false
+        },
+        "+2": {
+          "data_hora_real": "2026-12-07 22:50:00",
+          "direcao_real": "ALTA",
+          "direcao_prevista": "ALTA",
+          "status": "AVALIADA",
+          "acerto": true
         }
       }
     },
@@ -6985,40 +6992,80 @@
         "+2": "KNN_50_VIZINHOS",
         "+3": "KNN_50_REGRESSAO_LOGISTICA_L2_50"
       },
+      "resultados_reais": {
+        "+1": {
+          "data_hora_real": "2026-12-07 22:50:00",
+          "direcao_real": "ALTA",
+          "direcao_prevista": "ALTA",
+          "status": "AVALIADA",
+          "acerto": true
+        }
+      }
+    },
+    {
+      "referencia_m5": "2026-12-07 22:50:00",
+      "registrada_em_utc": "2026-12-07T22:55:17+00:00",
+      "direcoes_previstas": {
+        "+1": "ALTA",
+        "+2": "BAIXA",
+        "+3": "ALTA"
+      },
+      "probabilidades": {
+        "+1": {
+          "alta_pct": 98.0,
+          "baixa_pct": 2.0,
+          "neutro_pct": 0.0
+        },
+        "+2": {
+          "alta_pct": 46.0,
+          "baixa_pct": 54.0,
+          "neutro_pct": 0.0
+        },
+        "+3": {
+          "alta_pct": 53.08,
+          "baixa_pct": 46.92,
+          "neutro_pct": 0.0
+        }
+      },
+      "metodos": {
+        "+1": "NAO_INFORMADO",
+        "+2": "KNN_50_VIZINHOS",
+        "+3": "KNN_50_REGRESSAO_LOGISTICA_L2_50"
+      },
       "resultados_reais": {}
     }
   ],
-  "atualizado_em_utc": "2026-12-07T22:50:13+00:00",
-  "total_previsoes_registradas": 130,
+  "atualizado_em_utc": "2026-12-07T22:55:17+00:00",
+  "total_previsoes_registradas": 131,
   "desempenho": {
     "+1": {
-      "acertos": 64,
+      "acertos": 65,
       "erros": 65,
-      "avaliadas": 129,
+      "avaliadas": 130,
       "pendentes": 1,
       "sem_direcao_prevista": 0,
-      "percentual_acerto": 49.61
+      "percentual_acerto": 50.0
     },
     "+2": {
-      "acertos": 74,
+      "acertos": 75,
       "erros": 54,
-      "avaliadas": 128,
+      "avaliadas": 129,
       "pendentes": 2,
       "sem_direcao_prevista": 0,
-      "percentual_acerto": 57.81
+      "percentual_acerto": 58.14
     },
     "+3": {
       "acertos": 75,
       "erros": 53,
       "avaliadas": 128,
-      "pendentes": 2,
+      "pendentes": 3,
       "sem_direcao_prevista": 0,
       "percentual_acerto": 58.59
     },
     "geral": {
-      "acertos": 213,
-      "avaliadas": 385,
-      "percentual_acerto": 55.32
+      "acertos": 215,
+      "avaliadas": 387,
+      "percentual_acerto": 55.56
     }
   }
 }
