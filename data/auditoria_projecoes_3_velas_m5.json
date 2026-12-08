@@ -8079,25 +8079,65 @@
         "+2": "KNN_50_VIZINHOS",
         "+3": "KNN_50_REGRESSAO_LOGISTICA_L2_50"
       },
+      "resultados_reais": {
+        "+1": {
+          "data_hora_real": "2026-12-08 02:40:00",
+          "direcao_real": "BAIXA",
+          "direcao_prevista": "ALTA",
+          "status": "AVALIADA",
+          "acerto": false
+        }
+      }
+    },
+    {
+      "referencia_m5": "2026-12-08 02:40:00",
+      "registrada_em_utc": "2026-12-08T02:45:12+00:00",
+      "direcoes_previstas": {
+        "+1": "ALTA",
+        "+2": "BAIXA",
+        "+3": "ALTA"
+      },
+      "probabilidades": {
+        "+1": {
+          "alta_pct": 50.0,
+          "baixa_pct": 50.0,
+          "neutro_pct": 0.0
+        },
+        "+2": {
+          "alta_pct": 48.0,
+          "baixa_pct": 52.0,
+          "neutro_pct": 0.0
+        },
+        "+3": {
+          "alta_pct": 56.91,
+          "baixa_pct": 43.09,
+          "neutro_pct": 0.0
+        }
+      },
+      "metodos": {
+        "+1": "NAO_INFORMADO",
+        "+2": "KNN_50_VIZINHOS",
+        "+3": "KNN_50_REGRESSAO_LOGISTICA_L2_50"
+      },
       "resultados_reais": {}
     }
   ],
-  "atualizado_em_utc": "2026-12-08T02:40:16+00:00",
-  "total_previsoes_registradas": 150,
+  "atualizado_em_utc": "2026-12-08T02:45:12+00:00",
+  "total_previsoes_registradas": 151,
   "desempenho": {
     "+1": {
       "acertos": 77,
-      "erros": 72,
-      "avaliadas": 149,
+      "erros": 73,
+      "avaliadas": 150,
       "pendentes": 1,
       "sem_direcao_prevista": 0,
-      "percentual_acerto": 51.68
+      "percentual_acerto": 51.33
     },
     "+2": {
       "acertos": 90,
       "erros": 59,
       "avaliadas": 149,
-      "pendentes": 1,
+      "pendentes": 2,
       "sem_direcao_prevista": 0,
       "percentual_acerto": 60.4
     },
@@ -8105,14 +8145,14 @@
       "acertos": 88,
       "erros": 61,
       "avaliadas": 149,
-      "pendentes": 1,
+      "pendentes": 2,
       "sem_direcao_prevista": 0,
       "percentual_acerto": 59.06
     },
     "geral": {
       "acertos": 255,
-      "avaliadas": 447,
-      "percentual_acerto": 57.05
+      "avaliadas": 448,
+      "percentual_acerto": 56.92
     }
   }
 }
