@@ -10,6 +10,7 @@ DB=ROOT/"data"/"xauusd.db"
 MODEL=ROOT/"data"/"modelo_gemini.json"
 TABLES={"m5","m15","h1","indicadores","tabuleiro","sinais_validados","sinais_negados","ranking","estatisticas_regioes","estatisticas_transicoes"}
 TF={"M5":5,"M15":15,"H1":60}
+PESOS_TIMEFRAME={"M5":1.0,"M15":0.0,"H1":0.0}
 WINDOW=48
 HORIZON=3
 PESO_TECNICO=0.50
@@ -41,6 +42,13 @@ def db_open():
     names={r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'")}
     if names!=TABLES: raise RuntimeError("Banco fora do esquema: sao exigidas exatamente as dez tabelas oficiais. Encontradas: "+str(sorted(names)))
     return c
+
+def peso_feature(key):
+    timeframe=str(key).split("_",1)[0]
+    return PESOS_TIMEFRAME.get(timeframe,0.0)
+
+def contar_features_ativos(features):
+    return sum(1 for key,value in features.items() if n(value) is not None and peso_feature(key)>0)
 
 def load_readings(c):
     candles=[dict(x) for x in c.execute("SELECT data_hora,fechamento FROM m5 ORDER BY data_hora")]
@@ -86,7 +94,7 @@ def load_readings(c):
             scale=percentile([abs(n(h.get(key))) for h in history if n(h.get(key)) is not None],0.85)
             intensity=0 if scale<=1e-12 else min(10,abs(value)/scale*10)
             features[key]=round(intensity if value>0 else -intensity,4)
-        if len(features)>=3:
+        if contar_features_ativos(features)>=3:
             readings.append({"timestamp":row["timestamp"],"closed":row["closed"],"price":row["price"],"features":features,"indicators":row["indicators"]})
     if len(readings)<103:raise RuntimeError(f"Leituras tecnicas validas insuficientes: {len(readings)}.")
     return readings
@@ -96,11 +104,12 @@ def score(features):
     for key,value in features.items():
         v=n(value)
         if v is None:continue
-        contribution=max(-10,min(10,v))
+        peso=peso_feature(key)
+        contribution=max(-10,min(10,v))*peso
         if contribution>0:buy+=contribution
         elif contribution<0:sell+=abs(contribution)
-        detail[key]={"nota_assinada":round(v,4),"peso":1,"contribuicao":round(contribution,4)}
-    max_points=max(1.0,len(detail)*10.0)
+        detail[key]={"nota_assinada":round(v,4),"peso":peso,"contribuicao":round(contribution,4)}
+    max_points=max(1.0,sum(item["peso"] for item in detail.values())*10.0)
     return {
         "nota_long":round(buy,4),
         "nota_short":round(sell,4),
@@ -521,7 +530,7 @@ def executar():
         readings=load_readings(c)
         latest=readings[-1]
         features=latest["features"]
-        if len(features)<3:raise RuntimeError("Indicadores validos insuficientes para decisao final.")
+        if contar_features_ativos(features)<3:raise RuntimeError("Indicadores M5 validos insuficientes para decisao final.")
         math_result=score(features)
         print(json.dumps({"etapa":"motor_matematico","data_hora":latest["timestamp"],
             "preco_fechamento":latest["price"],"long_pontos":math_result["nota_long"],
